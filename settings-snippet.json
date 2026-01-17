@@ -1,0 +1,42 @@
+{
+  "// INSTRUCTIONS": "Copy these hook configurations into your ~/.claude/settings.json",
+
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__deploy-mcp__",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ~/.claude/hooks/enforce-file-lock-docs.py",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "python ~/.claude/hooks/file-lock-validator.py",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ~/.claude/hooks/code-section-lock-validator.py"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ~/.claude/hooks/init-lock-session.py"
+          }
+        ]
+      }
+    ]
+  }
+}
